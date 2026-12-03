@@ -1,23 +1,42 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Trophy } from "lucide-react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { TabPlaceholder } from "../components/TabPlaceholder";
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Classement — Circuit Élite Billard" },
+      {
+        name: "description",
+        content: "Consultez le classement officiel des joueurs du Circuit Élite Billard au Québec.",
+      },
+      { property: "og:title", content: "Classement — Circuit Élite Billard" },
+      {
+        property: "og:description",
+        content: "Consultez le classement officiel des joueurs du Circuit Élite Billard au Québec.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: ClassementPage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function ClassementPage() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <TabPlaceholder
+      eyebrow="Saison Québec"
+      title="Classement"
+      description="Le classement officiel du circuit, les cotes de calibre et les points cumulatifs seront affichés dans cet onglet."
+      statusLabel="En préparation"
+      icon={Trophy}
+      accent="gold"
+      upcomingItems={[
+        "Tableau général par rang, numéro de joueur (#1001) et points",
+        "Fiches de performance et historique de saison",
+        "Filtres par division et région du Québec",
+      ]}
+    />
   );
 }

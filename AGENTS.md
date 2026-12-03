@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project Architecture
+
+- **Mobile-first PWA shell**: Shared fixed header (title + quick search), bottom install banner, and 4-tab bottom navigation live in `src/components/AppShell.tsx` mounted from `src/routes/__root.tsx`, so all 4 top-level tab routes (`/`, `/en-direct`, `/tournois`, `/admin`) share one persistent shell without duplicating chrome.
+- **Manifest-only installability**: Home-screen installation uses `public/manifest.json` + icons without a service worker, keeping Lovable previews free of stale caches unless offline support is explicitly requested later.

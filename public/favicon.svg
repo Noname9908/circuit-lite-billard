@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="64" height="64">
+  <defs>
+    <radialGradient id="ballBody" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#364156" />
+      <stop offset="30%" stop-color="#151B28" />
+      <stop offset="78%" stop-color="#070A10" />
+      <stop offset="100%" stop-color="#030508" />
+    </radialGradient>
+    <linearGradient id="goldRim" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="42%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0B0F19" />
+  <circle cx="256" cy="256" r="196" fill="url(#ballBody)" stroke="url(#goldRim)" stroke-width="16" />
+  <circle cx="256" cy="258" r="88" fill="#0B0F19" stroke="url(#goldRim)" stroke-width="10" />
+  <g fill="none" stroke="url(#goldRim)" stroke-width="22">
+    <circle cx="256" cy="227" r="24" />
+    <circle cx="256" cy="286" r="31" />
+  </g>
+</svg>
