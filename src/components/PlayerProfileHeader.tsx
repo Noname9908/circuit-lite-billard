@@ -4,9 +4,10 @@ import { GradeBadge, gradeAccentClass } from "./GradeBadge";
 import {
   GRANDE_FINALE_TARGET,
   getMatchTotals,
+  isPlacement,
+  type Player,
   type PlayerProfileStats,
-} from "@/data/player-profiles";
-import { isPlacement, type Player } from "@/data/players";
+} from "@/data/players";
 import { cn } from "@/lib/utils";
 
 type PlayerProfileHeaderProps = {

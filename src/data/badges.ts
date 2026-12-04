@@ -1,9 +1,11 @@
-import { GRADE_SCALE, type Grade, type Player } from "./players";
 import {
+  GRADE_SCALE,
   GRANDE_FINALE_TARGET,
   getMatchTotals,
+  type Grade,
+  type Player,
   type PlayerProfileStats,
-} from "./player-profiles";
+} from "./players";
 
 export type BadgeSectionId = "progression" | "performance" | "chasse-grades" | "tournois";
 
@@ -311,10 +313,14 @@ export function evaluatePlayerBadges(
   player: Player,
   profile: PlayerProfileStats,
 ): EvaluatedBadge[] {
+  const persistedIds = new Set(profile.unlockedBadgeIds);
+
   return BADGE_CATALOG.map((badge) => {
     const result = badge.evaluate(player, profile);
+    const unlocked = result.unlocked || persistedIds.has(badge.id);
+    const current = unlocked ? result.target : result.current;
     const progressPercent =
-      result.target > 0 ? Math.min(100, Math.round((result.current / result.target) * 100)) : 0;
+      result.target > 0 ? Math.min(100, Math.round((current / result.target) * 100)) : 0;
     return {
       id: badge.id,
       section: badge.section,
@@ -322,6 +328,8 @@ export function evaluatePlayerBadges(
       description: badge.description,
       icon: badge.icon,
       ...result,
+      unlocked,
+      current,
       progressPercent,
     };
   });

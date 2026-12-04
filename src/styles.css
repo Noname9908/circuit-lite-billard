@@ -192,6 +192,12 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+@utility google-signin-btn {
+  background-color: #131314;
+  border: 1px solid #8e918f;
+  color: #e3e3e3;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

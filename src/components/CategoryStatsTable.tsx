@@ -1,6 +1,5 @@
 import { GradeBadge } from "./GradeBadge";
-import { GRADE_SCALE, type Grade } from "@/data/players";
-import { type GradeRecord } from "@/data/player-profiles";
+import { GRADE_SCALE, type Grade, type GradeRecord } from "@/data/players";
 
 type CategoryStatsTableProps = {
   vsGrades: Record<Grade, GradeRecord>;

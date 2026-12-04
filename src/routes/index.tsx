@@ -1,8 +1,11 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ClassementView } from "../components/ClassementView";
+import { playersQueryOptions } from "@/lib/players.queries";
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(playersQueryOptions()),
   head: () => ({
     meta: [
       { title: "Classement — Circuit Élite Billard" },
@@ -25,5 +28,6 @@ export const Route = createFileRoute("/")({
 });
 
 function ClassementPage() {
-  return <ClassementView />;
+  const { data: players } = useSuspenseQuery(playersQueryOptions());
+  return <ClassementView players={players} />;
 }

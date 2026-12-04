@@ -1,8 +1,11 @@
+import { useQuery } from "@tanstack/react-query";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { CalendarRange, Radio, Search, ShieldCheck, Trophy, X } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 
+import { GradeBadge } from "./GradeBadge";
 import { InstallBanner } from "./InstallBanner";
+import { playersQueryOptions } from "@/lib/players.queries";
 
 const NAV_ITEMS = [
   { to: "/", label: "Classement", icon: Trophy, exact: true },
@@ -13,38 +16,30 @@ const NAV_ITEMS = [
 
 const MAX_QUERY_LENGTH = 60;
 
-function formatSearchFeedback(rawQuery: string): string | null {
-  const query = rawQuery.trim();
-  if (!query) return null;
-
-  if (/^#?\d{1,6}$/.test(query)) {
-    const normalized = query.startsWith("#") ? query : `#${query}`;
-    return `Joueur ${normalized} — la fiche rapide s'affichera ici dès que le registre du Québec sera connecté.`;
-  }
-
-  return `Recherche « ${query} » — le répertoire officiel des joueurs sera branché sous peu.`;
-}
-
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [query, setQuery] = useState("");
-  const [submittedQuery, setSubmittedQuery] = useState("");
+  const { data: players = [] } = useQuery(playersQueryOptions());
 
-  const feedback = formatSearchFeedback(submittedQuery || query);
+  const cleaned = query.trim();
+  const normalizedNeedle = cleaned.toLowerCase().replace(/^#/, "");
+  const matches = cleaned
+    ? players
+        .filter(
+          (player) =>
+            String(player.number).includes(normalizedNeedle) ||
+            player.name.toLowerCase().includes(normalizedNeedle) ||
+            player.city.toLowerCase().includes(normalizedNeedle),
+        )
+        .slice(0, 5)
+    : [];
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const cleaned = query.trim();
-    if (!cleaned) {
-      setSubmittedQuery("");
-      return;
-    }
-    setSubmittedQuery(cleaned);
   };
 
   const handleClear = () => {
     setQuery("");
-    setSubmittedQuery("");
   };
 
   return (
@@ -90,9 +85,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 value={query}
                 maxLength={MAX_QUERY_LENGTH}
                 onChange={(event) => {
-                  const next = event.target.value;
-                  setQuery(next);
-                  if (!next.trim()) setSubmittedQuery("");
+                  setQuery(event.target.value);
                 }}
                 placeholder="Recherche rapide : #1001 ou nom..."
                 autoComplete="off"
@@ -111,14 +104,46 @@ export function AppShell({ children }: { children: ReactNode }) {
               )}
             </div>
 
-            {feedback && (
-              <p
+            {cleaned.length > 0 && (
+              <div
                 role="status"
                 aria-live="polite"
-                className="mt-2 rounded-xl border border-primary/25 bg-card px-3 py-2 text-xs leading-relaxed text-muted-foreground"
+                className="mt-2 overflow-hidden rounded-xl border border-primary/25 bg-card"
               >
-                {feedback}
-              </p>
+                {matches.length > 0 ? (
+                  <ul className="divide-y divide-border/60">
+                    {matches.map((player) => (
+                      <li key={player.id}>
+                        <Link
+                          to="/joueurs/$playerId"
+                          params={{ playerId: String(player.number) }}
+                          onClick={handleClear}
+                          className="flex items-center justify-between gap-2 px-3 py-2 text-xs transition-colors hover:bg-secondary/60"
+                        >
+                          <span className="flex min-w-0 items-center gap-2">
+                            <span className="font-display font-semibold text-gold">
+                              #{player.number}
+                            </span>
+                            <span className="truncate font-medium text-foreground">
+                              {player.name}
+                            </span>
+                          </span>
+                          <span className="flex shrink-0 items-center gap-1.5">
+                            <GradeBadge grade={player.grade} />
+                            <span className="font-display font-bold text-foreground tabular-nums">
+                              {player.mmr}
+                            </span>
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="px-3 py-2 text-xs text-muted-foreground">
+                    Aucun joueur trouvé pour « {cleaned} ».
+                  </p>
+                )}
+              </div>
             )}
           </form>
         </div>
@@ -139,7 +164,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = item.exact
-                ? pathname === item.to
+                ? pathname === item.to || (item.to === "/" && pathname.startsWith("/joueurs/"))
                 : pathname === item.to || pathname.startsWith(`${item.to}/`);
 
               return (
