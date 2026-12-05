@@ -12,8 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as EnDirectRouteImport } from './routes/en-direct'
+import { Route as ReglementsRouteImport } from './routes/reglements'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TournoisRouteImport } from './routes/tournois'
 import { Route as JoueursPlayerIdRouteImport } from './routes/joueurs.$playerId'
+import { Route as TournoisTournamentIdRouteImport } from './routes/tournois_.$tournamentId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,6 +33,16 @@ const EnDirectRoute = EnDirectRouteImport.update({
   path: '/en-direct',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReglementsRoute = ReglementsRouteImport.update({
+  id: '/reglements',
+  path: '/reglements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TournoisRoute = TournoisRouteImport.update({
   id: '/tournois',
   path: '/tournois',
@@ -40,49 +53,85 @@ const JoueursPlayerIdRoute = JoueursPlayerIdRouteImport.update({
   path: '/joueurs/$playerId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TournoisTournamentIdRoute = TournoisTournamentIdRouteImport.update({
+  id: '/tournois_/$tournamentId',
+  path: '/tournois/$tournamentId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/en-direct': typeof EnDirectRoute
+  '/reglements': typeof ReglementsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/tournois': typeof TournoisRoute
   '/joueurs/$playerId': typeof JoueursPlayerIdRoute
+  '/tournois/$tournamentId': typeof TournoisTournamentIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/en-direct': typeof EnDirectRoute
+  '/reglements': typeof ReglementsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/tournois': typeof TournoisRoute
   '/joueurs/$playerId': typeof JoueursPlayerIdRoute
+  '/tournois/$tournamentId': typeof TournoisTournamentIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/en-direct': typeof EnDirectRoute
+  '/reglements': typeof ReglementsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/tournois': typeof TournoisRoute
   '/joueurs/$playerId': typeof JoueursPlayerIdRoute
+  '/tournois_/$tournamentId': typeof TournoisTournamentIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/en-direct' | '/tournois' | '/joueurs/$playerId'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/en-direct'
+    | '/reglements'
+    | '/reset-password'
+    | '/tournois'
+    | '/joueurs/$playerId'
+    | '/tournois/$tournamentId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/en-direct' | '/tournois' | '/joueurs/$playerId'
+  to:
+    | '/'
+    | '/admin'
+    | '/en-direct'
+    | '/reglements'
+    | '/reset-password'
+    | '/tournois'
+    | '/joueurs/$playerId'
+    | '/tournois/$tournamentId'
   id:
     | '__root__'
     | '/'
     | '/admin'
     | '/en-direct'
+    | '/reglements'
+    | '/reset-password'
     | '/tournois'
     | '/joueurs/$playerId'
+    | '/tournois_/$tournamentId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   EnDirectRoute: typeof EnDirectRoute
+  ReglementsRoute: typeof ReglementsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   TournoisRoute: typeof TournoisRoute
   JoueursPlayerIdRoute: typeof JoueursPlayerIdRoute
+  TournoisTournamentIdRoute: typeof TournoisTournamentIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -108,6 +157,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnDirectRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reglements': {
+      id: '/reglements'
+      path: '/reglements'
+      fullPath: '/reglements'
+      preLoaderRoute: typeof ReglementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tournois': {
       id: '/tournois'
       path: '/tournois'
@@ -122,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JoueursPlayerIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tournois_/$tournamentId': {
+      id: '/tournois_/$tournamentId'
+      path: '/tournois/$tournamentId'
+      fullPath: '/tournois/$tournamentId'
+      preLoaderRoute: typeof TournoisTournamentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -129,8 +199,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   EnDirectRoute: EnDirectRoute,
+  ReglementsRoute: ReglementsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   TournoisRoute: TournoisRoute,
   JoueursPlayerIdRoute: JoueursPlayerIdRoute,
+  TournoisTournamentIdRoute: TournoisTournamentIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

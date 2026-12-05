@@ -33,7 +33,7 @@ export function AdminPlayersManager() {
   const [editError, setEditError] = useState<string | null>(null);
 
   const selectedPreset =
-    INITIAL_CALIBRATIONS.find((item) => item.id === calibrationId) ?? INITIAL_CALIBRATIONS[0]!;
+    INITIAL_CALIBRATIONS.find((item) => item.id === calibrationId);
 
   const filteredPlayers = useMemo(() => {
     const cleaned = searchTerm.trim().toLowerCase().replace(/^#/, "");
@@ -184,16 +184,16 @@ export function AdminPlayersManager() {
 
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/80 bg-muted/50 px-3 py-2 text-xs">
             <div className="flex items-center gap-2">
-              <GradeBadge grade={selectedPreset.grade} />
+              <GradeBadge grade={selectedPreset?.grade ?? "C"} />
               <span className="font-semibold text-foreground tabular-nums">
-                {selectedPreset.rating} MMR
+                {selectedPreset?.rating ?? 600} MMR
               </span>
               <span className="text-muted-foreground tabular-nums">
-                · {selectedPreset.gamesPlayed} parties
+                · {selectedPreset?.gamesPlayed ?? 0} parties
               </span>
             </div>
-            <span className={selectedPreset.isManualCalibrated ? "text-primary" : "text-gold"}>
-              {selectedPreset.isManualCalibrated ? "Calibre validé" : "Départ placement"}
+            <span className={selectedPreset?.isManualCalibrated ? "text-primary" : "text-gold"}>
+              {selectedPreset?.isManualCalibrated ? "Calibre validé" : "Départ placement"}
             </span>
           </div>
 

@@ -18,7 +18,7 @@ import type { Database, Tables } from "@/integrations/supabase/types";
 type PlayerRow = Tables<"players">;
 type MatchRow = Tables<"matches">;
 
-function createPublicSupabaseClient() {
+export function createPublicSupabaseClient() {
   const url = process.env["SUPABASE_URL"];
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
   if (!url || !key) {
@@ -74,7 +74,7 @@ function buildProfileFromRowAndMatches(
   let finalMatchWins = 0;
 
   for (const match of matches) {
-    if (match.status === "En cours" || match.player1_score === match.player2_score) {
+    if (match.status !== "Terminé") {
       continue;
     }
     const isPlayer1 = match.player1_id === row.id;
@@ -119,7 +119,7 @@ function buildProfileFromRowAndMatches(
       gamesLost: row.games_lost,
       seasonTournaments: row.tournaments_played_season,
       vsGrades,
-      bestWinStreak: row.win_streak,
+      bestWinStreak: row.best_win_streak,
       shutouts: row.shutouts_count,
       deciderFinalWins,
       comebacksBy3Plus: 0,
@@ -127,7 +127,7 @@ function buildProfileFromRowAndMatches(
       upsetsPlus2,
       gradePromotions: 0,
       tournamentsWon: row.tournaments_won,
-      seasonTournamentsWon: row.tournaments_won,
+      seasonTournamentsWon: row.season_tournaments_won,
       podiums: row.podiums_count,
       finalMatchWins,
       unlockedBadgeIds: extractBadgeIds(row.badges),

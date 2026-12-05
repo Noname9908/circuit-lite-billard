@@ -14,8 +14,55 @@ export type Database = {
   }
   public: {
     Tables: {
+      match_results: {
+        Row: {
+          after1: Json | null
+          after2: Json | null
+          applied_at: string
+          before1: NonNullable<Json>
+          before2: NonNullable<Json>
+          bracket_before: Json | null
+          match_id: string
+          reversed: boolean
+          rewards_before: Json | null
+        }
+        ComputedFields: never
+        Insert: {
+          after1?: Json | null
+          after2?: Json | null
+          applied_at?: string
+          before1: NonNullable<Json>
+          before2: NonNullable<Json>
+          bracket_before?: Json | null
+          match_id: string
+          reversed?: boolean
+          rewards_before?: Json | null
+        }
+        Update: {
+          after1?: Json | null
+          after2?: Json | null
+          applied_at?: string
+          before1?: NonNullable<Json>
+          before2?: NonNullable<Json>
+          bracket_before?: Json | null
+          match_id?: string
+          reversed?: boolean
+          rewards_before?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "match_results_match_id_fkey"
+            columns: ["match_id"]
+            isOneToOne: true
+            referencedRelation: "matches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       matches: {
         Row: {
+          bracket_match_id: number | null
+          completed_at: string | null
           created_at: string
           id: string
           is_final: boolean
@@ -23,10 +70,12 @@ export type Database = {
           player1_id: string
           player1_rating_change: number
           player1_score: number
+          player1_target: number | null
           player2_class_at_match: string
           player2_id: string
           player2_rating_change: number
           player2_score: number
+          player2_target: number | null
           race_target: number
           round_name: string
           status: string
@@ -35,6 +84,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          bracket_match_id?: number | null
+          completed_at?: string | null
           created_at?: string
           id?: string
           is_final?: boolean
@@ -42,10 +93,12 @@ export type Database = {
           player1_id: string
           player1_rating_change?: number
           player1_score?: number
+          player1_target?: number | null
           player2_class_at_match: string
           player2_id: string
           player2_rating_change?: number
           player2_score?: number
+          player2_target?: number | null
           race_target?: number
           round_name: string
           status?: string
@@ -53,6 +106,8 @@ export type Database = {
           tournament_id?: string | null
         }
         Update: {
+          bracket_match_id?: number | null
+          completed_at?: string | null
           created_at?: string
           id?: string
           is_final?: boolean
@@ -60,10 +115,12 @@ export type Database = {
           player1_id?: string
           player1_rating_change?: number
           player1_score?: number
+          player1_target?: number | null
           player2_class_at_match?: string
           player2_id?: string
           player2_rating_change?: number
           player2_score?: number
+          player2_target?: number | null
           race_target?: number
           round_name?: string
           status?: string
@@ -97,6 +154,7 @@ export type Database = {
       players: {
         Row: {
           badges: NonNullable<Json>
+          best_win_streak: number
           city: string
           created_at: string
           full_name: string
@@ -112,6 +170,7 @@ export type Database = {
           player_number: number
           podiums_count: number
           rating: number
+          season_tournaments_won: number
           shutouts_count: number
           tournaments_played_season: number
           tournaments_won: number
@@ -120,6 +179,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           badges?: NonNullable<Json>
+          best_win_streak?: number
           city?: string
           created_at?: string
           full_name: string
@@ -135,6 +195,7 @@ export type Database = {
           player_number?: number
           podiums_count?: number
           rating?: number
+          season_tournaments_won?: number
           shutouts_count?: number
           tournaments_played_season?: number
           tournaments_won?: number
@@ -142,6 +203,7 @@ export type Database = {
         }
         Update: {
           badges?: NonNullable<Json>
+          best_win_streak?: number
           city?: string
           created_at?: string
           full_name?: string
@@ -157,12 +219,73 @@ export type Database = {
           player_number?: number
           podiums_count?: number
           rating?: number
+          season_tournaments_won?: number
           shutouts_count?: number
           tournaments_played_season?: number
           tournaments_won?: number
           win_streak?: number
         }
         Relationships: []
+      }
+      score_events: {
+        Row: {
+          created_at: string
+          id: string
+          match_id: string
+          score1: number
+          score2: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          match_id: string
+          score1: number
+          score2: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          match_id?: string
+          score1?: number
+          score2?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "score_events_match_id_fkey"
+            columns: ["match_id"]
+            isOneToOne: false
+            referencedRelation: "matches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      scoring_access: {
+        Row: {
+          expires_at: string
+          match_id: string
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          expires_at?: string
+          match_id: string
+          token?: string
+        }
+        Update: {
+          expires_at?: string
+          match_id?: string
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scoring_access_match_id_fkey"
+            columns: ["match_id"]
+            isOneToOne: false
+            referencedRelation: "matches"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       tournament_registrations: {
         Row: {
@@ -209,6 +332,8 @@ export type Database = {
       }
       tournaments: {
         Row: {
+          bracket_state: Json | null
+          bracket_version: number
           created_at: string
           date: string
           entry_fee: number
@@ -225,6 +350,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          bracket_state?: Json | null
+          bracket_version?: number
           created_at?: string
           date: string
           entry_fee?: number
@@ -240,6 +367,8 @@ export type Database = {
           target_grade?: string | null
         }
         Update: {
+          bracket_state?: Json | null
+          bracket_version?: number
           created_at?: string
           date?: string
           entry_fee?: number
@@ -280,11 +409,68 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      award_badges: {
+        Args: { extra?: string[]; p_id: string }
+        Returns: undefined
+      }
+      finish_match_atomic: {
+        Args: {
+          _match: string
+          _ready: Json
+          _score1: number
+          _score2: number
+          _standings?: Json
+          _state: Json
+          _token: string
+          _version: number
+        }
+        Returns: Json
+      }
+      grade_index: { Args: { g: string }; Returns: number }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      insert_ready_matches: {
+        Args: { _ready: Json; _tournament: string }
+        Returns: undefined
+      }
+      launch_bracket: {
+        Args: {
+          _players: string[]
+          _ready: Json
+          _state: Json
+          _tournament: string
+        }
+        Returns: undefined
+      }
+      mmr_k: { Args: { r: number }; Returns: number }
+      mmr_multiplier: { Args: { n: number }; Returns: number }
+      point_match: {
+        Args: { _delta: number; _match: string; _side: number; _token: string }
+        Returns: Json
+      }
+      promote_registration: {
+        Args: { _registration: string }
+        Returns: undefined
+      }
+      promoted_grade: { Args: { n: number; r: number }; Returns: string }
+      register_player: {
+        Args: { _number: number; _tournament: string }
+        Returns: Json
+      }
+      restore_player_stats: { Args: { _before: Json }; Returns: undefined }
+      tournament_public_totals: { Args: { _tournament: string }; Returns: Json }
+      undo_match: { Args: { _match: string }; Returns: undefined }
+      unlock_match: {
+        Args: { _match: string; _number: number }
+        Returns: string
+      }
+      valid_scoring_access: {
+        Args: { _match: string; _token: string }
         Returns: boolean
       }
     }

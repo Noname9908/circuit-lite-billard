@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Radio } from "lucide-react";
-
-import { TabPlaceholder } from "../components/TabPlaceholder";
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { LiveMatches } from '@/components/LiveMatches';
+import { circuitQueryOptions } from '@/lib/circuit.queries';
 
 export const Route = createFileRoute("/en-direct")({
+  loader: ({context})=>context.queryClient.ensureQueryData(circuitQueryOptions()),
   head: () => ({
     meta: [
       { title: "En Direct — Circuit Élite Billard" },
@@ -24,19 +25,6 @@ export const Route = createFileRoute("/en-direct")({
 });
 
 function EnDirectPage() {
-  return (
-    <TabPlaceholder
-      eyebrow="Tables actives"
-      title="En Direct"
-      description="Les rencontres en cours, numéros de tables et pointages en temps réel apparaîtront ici durant chaque étape."
-      statusLabel="En attente d'un match"
-      icon={Radio}
-      accent="emerald"
-      upcomingItems={[
-        "Pointages en direct table par table",
-        "Suivi des manches et statut des rencontres",
-        "Accès rapide aux tables vedettes diffusées",
-      ]}
-    />
-  );
+  const {data}=useSuspenseQuery(circuitQueryOptions());
+  return <LiveMatches data={data}/>;
 }

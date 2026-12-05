@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { CalendarRange, Radio, Search, ShieldCheck, Trophy, X } from "lucide-react";
+import { BookOpen, CalendarRange, Radio, Search, ShieldCheck, Trophy, X } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 
 import { GradeBadge } from "./GradeBadge";
@@ -68,6 +68,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </span>
               </div>
             </Link>
+            <Link to="/reglements" aria-label="Règlements" title="Règlements" className="shrink-0 text-muted-foreground hover:text-gold"><BookOpen className="size-4"/></Link>
           </div>
 
           <form role="search" onSubmit={handleSubmit} className="mt-3">

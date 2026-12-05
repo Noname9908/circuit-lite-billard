@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CalendarRange } from "lucide-react";
-
-import { TabPlaceholder } from "../components/TabPlaceholder";
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { TournamentList } from '@/components/TournamentViews';
+import { circuitQueryOptions } from '@/lib/circuit.queries';
 
 export const Route = createFileRoute("/tournois")({
+  loader: ({context})=>context.queryClient.ensureQueryData(circuitQueryOptions()),
   head: () => ({
     meta: [
       { title: "Tournois — Circuit Élite Billard" },
@@ -24,19 +25,6 @@ export const Route = createFileRoute("/tournois")({
 });
 
 function TournoisPage() {
-  return (
-    <TabPlaceholder
-      eyebrow="Calendrier officiel"
-      title="Tournois"
-      description="Retrouvez prochainement les étapes du circuit à travers le Québec, les salons hôtes et les tableaux officiels."
-      statusLabel="Calendrier à venir"
-      icon={CalendarRange}
-      accent="emerald"
-      upcomingItems={[
-        "Dates, villes et salons hôtes de la saison",
-        "Tableaux d'élimination et rondes de qualification",
-        "Bourses garanties et statut des inscriptions",
-      ]}
-    />
-  );
+  const {data}=useSuspenseQuery(circuitQueryOptions());
+  return <TournamentList data={data}/>;
 }
