@@ -56,9 +56,15 @@ export type PlayerProfileStats = {
   unlockedBadgeIds: string[];
 };
 
+export type MmrPoint = {
+  label: string;
+  mmr: number;
+};
+
 export type PlayerWithProfile = {
   player: Player;
   profile: PlayerProfileStats;
+  mmrHistory: MmrPoint[];
 };
 
 export function isGrade(value: string): value is Grade {

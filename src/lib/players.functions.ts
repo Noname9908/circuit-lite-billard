@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { createServerFn } from "@tanstack/react-start";
 
 import { DEFAULT_PLAYER_CITY, getCalibrationPreset } from "@/data/calibration";
+import type { MmrPoint } from "@/data/players";
 import {
   GRADE_SCALE,
   createEmptyVsGrades,
@@ -57,6 +58,30 @@ function rowToPlayer(row: PlayerRow, rank: number): Player {
   };
 }
 
+function buildMmrHistory(row: PlayerRow, matches: MatchRow[]): MmrPoint[] {
+  const finished = matches
+    .filter(
+      (match) =>
+        match.status === "Terminé" &&
+        (match.player1_id === row.id || match.player2_id === row.id),
+    )
+    .sort((a, b) => (a.completed_at ?? "").localeCompare(b.completed_at ?? ""));
+
+  let current = row.rating;
+  const points: MmrPoint[] = [{ label: "Début", mmr: current }];
+  for (let index = finished.length - 1; index >= 0; index -= 1) {
+    const match = finished[index];
+    const change =
+      match.player1_id === row.id ? match.player1_rating_change : match.player2_rating_change;
+    current -= change;
+    points.push({
+      label: `Match ${finished.length - index}`,
+      mmr: current,
+    });
+  }
+  return points;
+}
+
 function extractBadgeIds(raw: PlayerRow["badges"]): string[] {
   if (!Array.isArray(raw)) return [];
   return raw.filter((item): item is string => typeof item === "string");
@@ -110,6 +135,7 @@ function buildProfileFromRowAndMatches(
 
   return {
     player: rowToPlayer(row, rank),
+    mmrHistory: buildMmrHistory(row, matches),
     profile: {
       highestGrade,
       initialCaliberValidated: row.is_manual_calibrated,
@@ -245,7 +271,7 @@ export const createPlayerFn = createServerFn({ method: "POST" })
         grade: preset.grade,
         highest_class: preset.grade,
         rating: preset.rating,
-        games_played: preset.gamesPlayed,
+        games_played: 0,
         is_manual_calibrated: preset.isManualCalibrated,
       })
       .select("*")
